@@ -1,0 +1,1230 @@
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[         0,          0]
+NotebookDataLength[     44889,       1229]
+NotebookOptionsPosition[     42721,       1187]
+NotebookOutlinePosition[     43169,       1204]
+CellTagsIndexPosition[     43126,       1201]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Clear", "[", "\"\<Global'*\>\"", "]"}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "SetDirectory", "[", 
+   "\"\<C:\\\\Users\\\\24510265\\\\OneDrive - \
+UTS\\\\#PhD\\\\\[Exists]xperiments\\\\TI\\\\2024\\\\rabi_simulators\\\\\
+logical_coefficients\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Clear", "[", 
+    RowBox[{"a", ",", "b"}], "]"}], ";"}], "\n", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{"FileExistsQ", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}], ",", 
+    RowBox[{"DeleteFile", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}], ",", 
+    RowBox[{"CreateFile", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"If", "[", 
+    RowBox[{
+     RowBox[{"FileExistsQ", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}], ",", 
+     RowBox[{"DeleteFile", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}], ",", 
+     RowBox[{"CreateFile", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}]}], "]"}],
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"IS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"XS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"ZS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{"-", "1"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"YS", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", 
+        RowBox[{"-", "I"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"I", ",", "0"}], "}"}]}], "}"}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"zero", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", "1", "}"}], ",", 
+     RowBox[{"{", "0", "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"one", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", "0", "}"}], ",", 
+      RowBox[{"{", "1", "}"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Define", " ", "Stabilizers", " ", "and", " ", "Logical", " ", 
+    RowBox[{"state", " ", "--"}], " ", "now", " ", "put", " ", "in", " ", 
+    "Reverse", " ", "to", " ", "have", " ", "qubit", " ", "0", " ", "at", " ",
+     "right", " ", 
+    RowBox[{"(", 
+     RowBox[{"like", " ", "in", " ", "C", " ", "code"}], ")"}]}], 
+   "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"ident", "=", 
+    RowBox[{"KroneckerProduct", "@@", 
+     RowBox[{"Reverse", "[", 
+      RowBox[{"{", 
+       RowBox[{"IS", ",", "IS", ",", "IS", ",", "IS", ",", "IS"}], "}"}], 
+      "]"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "1", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "@@", 
+    RowBox[{"Reverse", "[", 
+     RowBox[{"{", 
+      RowBox[{"XS", ",", "XS", ",", "XS", ",", "IS", ",", "IS"}], "}"}], 
+     "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "2", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "@@", 
+    RowBox[{"Reverse", "[", 
+     RowBox[{"{", 
+      RowBox[{"IS", ",", "IS", ",", "XS", ",", "XS", ",", "XS"}], "}"}], 
+     "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "3", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "@@", 
+    RowBox[{"Reverse", "[", 
+     RowBox[{"{", 
+      RowBox[{"ZS", ",", "IS", ",", "ZS", ",", "ZS", ",", "IS"}], "}"}], 
+     "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "4", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "@@", 
+    RowBox[{"Reverse", "[", 
+     RowBox[{"{", 
+      RowBox[{"IS", ",", "ZS", ",", "ZS", ",", "IS", ",", "ZS"}], "}"}], 
+     "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"zlog", "=", 
+   RowBox[{"KroneckerProduct", "@@", 
+    RowBox[{"Reverse", "[", 
+     RowBox[{"{", 
+      RowBox[{"ZS", ",", "ZS", ",", "IS", ",", "IS", ",", "IS"}], "}"}], 
+     "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"xlog", " ", "=", " ", 
+    RowBox[{"KroneckerProduct", "@@", 
+     RowBox[{"Reverse", "[", 
+      RowBox[{"{", 
+       RowBox[{"XS", ",", "IS", ",", "IS", ",", "XS", ",", "IS"}], "}"}], 
+      "]"}]}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"ns", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"arb", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", "a", "}"}], ",", 
+       RowBox[{"{", "b", "}"}]}], "}"}]}], ";"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"arb", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"0.7", 
+        RowBox[{"Pi", "/", "2"}]}], "]"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"0.7", 
+        RowBox[{"Pi", "/", "2"}]}], "]"}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"initialstate", "=", 
+    RowBox[{"KroneckerProduct", "[", 
+     RowBox[{"arb", ",", "arb", ",", "arb", ",", "arb", ",", "arb"}], "]"}]}],
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Loop", " ", "over", " ", "Trajectories"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"For", "[", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ",", 
+    RowBox[{"i", "<=", 
+     RowBox[{
+      RowBox[{"-", "1"}], "+", 
+      RowBox[{"2", "^", "ns"}]}]}], ",", 
+    RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"Trajectory", "=", 
+      RowBox[{"IntegerDigits", "[", 
+       RowBox[{"i", ",", "2", ",", "ns"}], "]"}]}], ";", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"Gives", " ", "i", " ", "as", " ", "binary", " ", "digits"}], 
+       ",", 
+       RowBox[{
+       "padded", " ", "on", " ", "the", " ", "left", " ", "with", " ", 
+        "zeros", " ", "to", " ", "make", " ", "it", " ", "have", " ", "ns", 
+        " ", "digits"}]}], "*)"}], "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Calculate", " ", "final", " ", "state", " ", "for", " ", "Transversal",
+        " ", "Injection"}], "*)"}], 
+     RowBox[{"finalstate", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "4"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "4", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "3"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "3", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "2"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "2", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "1"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "1", "]"}]}]}], ")"}], ".", "initialstate"}], 
+       "/", "8"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+       "Define", " ", "Logical", " ", "by", " ", "defining", " ", "a", " ", 
+        "random", " ", "state", " ", "and", " ", "then", " ", "measuring", 
+        " ", "ALL", " ", "stabilizers", " ", "and", " ", "logical", " ", 
+        "operators"}], ",", 
+       RowBox[{
+       "makes", " ", "sure", " ", "gauge", " ", "matches", " ", "the", " ", 
+        "transversal", " ", "injected", " ", "state"}]}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"initialrando", "=", 
+      RowBox[{"KroneckerProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.2"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.4"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.33"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.766"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.111"}], "]"}], ".", "zero"}]}], 
+       "]"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Calculate", " ", "relavant", " ", "logical", " ", "Zero", " ", 
+       "state"}], "*)"}], 
+     RowBox[{"finalzerotemp", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"ident", "+", "zlog"}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "4"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "4", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "3"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "3", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "2"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "2", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "1"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "1", "]"}]}]}], ")"}], ".", "initialrando"}], 
+       "/", "16"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "There", " ", "is", " ", "a", " ", "global", " ", "phase", " ", "to", 
+       " ", "be", " ", "modded", " ", "out", " ", "of", " ", "the", " ", 
+       "state"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"{", "Temp", "}"}], "=", 
+      RowBox[{"Chop", "[", 
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalzerotemp", "]"}], "]"}], "]"}]}], ";",
+      "\[IndentingNewLine]", 
+     RowBox[{"divideby", "=", 
+      RowBox[{"FirstCase", "[", 
+       RowBox[{"Temp", ",", "_Complex"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"finalzero", "=", 
+      RowBox[{"Chop", "[", 
+       RowBox[{"finalzerotemp", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"Conjugate", "[", "divideby", "]"}]}], ")"}]}], "]"}]}], 
+     ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Define", " ", "logical", " ", "one", " ", "by", " ", "performing", " ",
+        "logical", " ", "bit", " ", "flip", " ", "on", " ", "a", " ", 
+       "zero"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"finalone", "=", 
+      RowBox[{"xlog", ".", "finalzero"}]}], ";", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Find", " ", "overlaps", " ", "between", " ", "states", " ", "and", " ",
+        "logical", " ", "zeros", " ", "and", " ", "one"}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"alphalogical", "=", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalzero", "]"}], "]"}], ".", 
+       "finalstate"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"betalogical", "=", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalone", "]"}], "]"}], ".", 
+       "finalstate"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Put", " ", "in", " ", "nicer", " ", "form", " ", "to", " ", "print"}], 
+      "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"aLunrounded", "=", 
+      RowBox[{"Part", "[", 
+       RowBox[{
+        RowBox[{"Expand", "[", 
+         RowBox[{"FullSimplify", "[", "alphalogical", "]"}], "]"}], ",", 
+        "1"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"bLunrounded", "=", 
+      RowBox[{"Part", "[", 
+       RowBox[{
+        RowBox[{"Expand", "[", 
+         RowBox[{"FullSimplify", "[", "betalogical", "]"}], "]"}], ",", "1"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"aL", "=", 
+      RowBox[{"ReplaceAll", "[", 
+       RowBox[{"aLunrounded", ",", 
+        RowBox[{"n_Real", "->", 
+         RowBox[{"Round", "[", 
+          RowBox[{"n", ",", ".000000000001"}], "]"}]}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"bL", "=", 
+      RowBox[{"ReplaceAll", "[", 
+       RowBox[{"bLunrounded", ",", 
+        RowBox[{"n_Real", "->", 
+         RowBox[{"Round", "[", 
+          RowBox[{"n", ",", ".000000000001"}], "]"}]}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"norm", " ", "=", " ", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Conjugate", "[", "aL", "]"}], "aL"}], " ", "+", " ", 
+        RowBox[{
+         RowBox[{"Conjugate", "[", "bL", "]"}], "bL"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"aL", "=", " ", 
+      RowBox[{"aL", "/", "norm"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"bL", "=", 
+      RowBox[{"bL", "/", "norm"}]}], ";", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{"Append", " ", "to", " ", "text", " ", "file"}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"stream", "=", 
+      RowBox[{"OpenAppend", "[", 
+       RowBox[{"\"\<aL_D2_unrotated.txt\>\"", ",", 
+        RowBox[{"PageWidth", "->", "Infinity"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PutAppend", "[", 
+      RowBox[{"aL", ",", "stream"}], "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"Close", "[", "stream", "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"stream", "=", 
+      RowBox[{"OpenAppend", "[", 
+       RowBox[{"\"\<bL_D2_unrotated.txt\>\"", ",", 
+        RowBox[{"PageWidth", "->", "Infinity"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PutAppend", "[", 
+      RowBox[{"bL", ",", "stream"}], "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"Close", "[", "stream", "]"}], ";", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{"output", "=", 
+      RowBox[{"TableForm", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"IntegerString", "[", 
+            RowBox[{"i", ",", "2", ",", "ns"}], "]"}], "}"}], 
+          RowBox[{"(*", 
+           RowBox[{"the", " ", "trajectory"}], "*)"}], ",", 
+          RowBox[{"{", "aL", "}"}], ",", 
+          RowBox[{"{", "bL", "}"}]}], "}"}], ",", 
+        RowBox[{"TableAlignments", "->", "Left"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Print", "[", "output", "]"}], ";"}]}], "]"}], 
+  ";"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.921725729300968*^9, 3.921725729300968*^9}, 
+   3.922414205128739*^9, 3.9224147700455728`*^9, {3.922417325580681*^9, 
+   3.922417419150818*^9}, {3.9224175263561583`*^9, 3.9224175269096956`*^9}, {
+   3.922417556980094*^9, 3.9224175614589753`*^9}, {3.953861181139632*^9, 
+   3.9538611924532814`*^9}, {3.953861478861109*^9, 3.9538616236143203`*^9}, {
+   3.9538616905793476`*^9, 3.9538617668714876`*^9}, {3.9538618034553814`*^9, 
+   3.9538618100823665`*^9}},
+ CellLabel->
+  "In[108]:=",ExpressionUUID->"0cb52b57-3408-46ea-95c9-6678db65f7ce"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0000\"\>"},
+    {GridBox[{
+       {"0.8048903735125215`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.5934235305638578`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0000"}, {{0.8048903735125215}}, {{0.5934235305638578}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.953861810848543*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"100ad1cd-6c68-41fc-a424-a3054c8c8360"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0001\"\>"},
+    {GridBox[{
+       {"0.7071067811865476`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.7071067811865476`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0001"}, {{0.7071067811865476}}, {{0.7071067811865476}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618108895383`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"697a8bc6-11f7-4cdc-b7a8-fa1c56f750a6"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0010\"\>"},
+    {GridBox[{
+       {"0.7071067811865476`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.7071067811865476`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0010"}, {{0.7071067811865476}}, {{0.7071067811865476}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.953861810946539*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"a921d07d-ceb5-4ab5-b0f3-7ba73f3f4805"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0011\"\>"},
+    {GridBox[{
+       {"0.8618530418906318`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.5071580958476998`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0011"}, {{0.8618530418906318}}, {{0.5071580958476998}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.953861811002538*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"0642d2e7-dab2-4c72-a627-9fee7b032ead"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0100\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "1.`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0100"}, {{-1.}}, {{0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618110485387`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"94b0e18e-38d2-41bd-a4c5-68cd6debb2a2"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0101\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.3090169943740207`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.9510565162954546`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0101"}, {{-0.3090169943740207}}, {{-0.9510565162954546}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618111505384`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"de2e4310-fbb8-4fd8-9123-4bda27cdf13b"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0110\"\>"},
+    {GridBox[{
+       {"0.3090169943740207`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.9510565162954546`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0110"}, {{0.3090169943740207}}, {{-0.9510565162954546}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618112495394`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"6b7e9052-84c4-4d9e-83d1-c609685c6049"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0111\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "1.`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"0111"}, {{-1.}}, {{0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.953861811349609*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"314f0799-4ee9-4507-ab51-fa6027cb801d"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1000\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "1.`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1000"}, {{-1.}}, {{0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618114116073`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"856d1c42-bde5-4f20-95c6-6007a32aaf02"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1001\"\>"},
+    {GridBox[{
+       {"0.9510565162954546`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.3090169943740207`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1001"}, {{0.9510565162954546}}, {{0.3090169943740207}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.953861811481607*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"715cc852-5f29-4a31-b153-d6340fb959c7"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1010\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.9510565162954546`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.3090169943740207`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1010"}, {{-0.9510565162954546}}, {{0.3090169943740207}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618115526056`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"f5445fe5-a91c-40b1-98de-b7e51840fb0f"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1011\"\>"},
+    {GridBox[{
+       {"1.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1011"}, {{1.}}, {{0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618116241217`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"0f5b9b91-52ac-451b-a14d-febf76201ded"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1100\"\>"},
+    {GridBox[{
+       {"0.09628498928959274`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.9953538068634203`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1100"}, {{0.09628498928959274}}, {{-0.9953538068634203}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618116941175`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"52e75d10-3037-46c0-820c-3249935f6ed1"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1101\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.7071067811865477`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.7071067811865477`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1101"}, {{-0.7071067811865477}}, {{-0.7071067811865477}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618117751184`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"0931726b-e4a7-4938-a4eb-b7e6086cd12c"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1110\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.7071067811865477`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.7071067811865477`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1110"}, {{-0.7071067811865477}}, {{-0.7071067811865477}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618118451166`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"01e8f387-fd86-4833-92d9-f3a1a7586ca0"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1111\"\>"},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.9531924123513539`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"-", "0.3023643911504902`"}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{"1111"}, {{-0.9531924123513539}}, {{-0.3023643911504902}}}, 
+   TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, 
+   3.953861539161417*^9, 3.953861572104824*^9, 3.953861624183405*^9, 
+   3.9538617381653748`*^9, {3.95386179635964*^9, 3.9538618119221177`*^9}},
+ CellLabel->
+  "Lors de l\[CloseCurlyQuote]\[EAcute]valuation de \
+In[108]:=",ExpressionUUID->"3c291960-467f-4a93-93f0-6983a9e13b4a"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1428., 735.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+TaggingRules-><|"TryRealOnly" -> False|>,
+FrontEndVersion->"13.1 pour Microsoft Windows (64-bit) (August 22, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"747c0aa5-5047-422e-ace3-4eaa59cf88e6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[422, 15, 16723, 452, 1665, "Input",ExpressionUUID->"0cb52b57-3408-46ea-95c9-6678db65f7ce"],
+Cell[CellGroupData[{
+Cell[17170, 471, 1586, 42, 54, "Print",ExpressionUUID->"100ad1cd-6c68-41fc-a424-a3054c8c8360"],
+Cell[18759, 515, 1588, 42, 54, "Print",ExpressionUUID->"697a8bc6-11f7-4cdc-b7a8-fa1c56f750a6"],
+Cell[20350, 559, 1586, 42, 54, "Print",ExpressionUUID->"a921d07d-ceb5-4ab5-b0f3-7ba73f3f4805"],
+Cell[21939, 603, 1586, 42, 54, "Print",ExpressionUUID->"0642d2e7-dab2-4c72-a627-9fee7b032ead"],
+Cell[23528, 647, 1545, 42, 54, "Print",ExpressionUUID->"94b0e18e-38d2-41bd-a4c5-68cd6debb2a2"],
+Cell[25076, 691, 1638, 44, 54, "Print",ExpressionUUID->"de2e4310-fbb8-4fd8-9123-4bda27cdf13b"],
+Cell[26717, 737, 1613, 43, 54, "Print",ExpressionUUID->"6b7e9052-84c4-4d9e-83d1-c609685c6049"],
+Cell[28333, 782, 1543, 42, 54, "Print",ExpressionUUID->"314f0799-4ee9-4507-ab51-fa6027cb801d"],
+Cell[29879, 826, 1545, 42, 54, "Print",ExpressionUUID->"856d1c42-bde5-4f20-95c6-6007a32aaf02"],
+Cell[31427, 870, 1586, 42, 54, "Print",ExpressionUUID->"715cc852-5f29-4a31-b153-d6340fb959c7"],
+Cell[33016, 914, 1613, 43, 54, "Print",ExpressionUUID->"f5445fe5-a91c-40b1-98de-b7e51840fb0f"],
+Cell[34632, 959, 1520, 41, 54, "Print",ExpressionUUID->"0f5b9b91-52ac-451b-a14d-febf76201ded"],
+Cell[36155, 1002, 1615, 43, 54, "Print",ExpressionUUID->"52e75d10-3037-46c0-820c-3249935f6ed1"],
+Cell[37773, 1047, 1638, 44, 54, "Print",ExpressionUUID->"0931726b-e4a7-4938-a4eb-b7e6086cd12c"],
+Cell[39414, 1093, 1638, 44, 54, "Print",ExpressionUUID->"01e8f387-fd86-4833-92d9-f3a1a7586ca0"],
+Cell[41055, 1139, 1638, 44, 54, "Print",ExpressionUUID->"3c291960-467f-4a93-93f0-6983a9e13b4a"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

@@ -1,0 +1,1511 @@
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[         0,          0]
+NotebookDataLength[     54438,       1510]
+NotebookOptionsPosition[     52280,       1468]
+NotebookOutlinePosition[     52716,       1485]
+CellTagsIndexPosition[     52673,       1482]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Clear", "[", "\"\<Global'*\>\"", "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"SetDirectory", "@", 
+   RowBox[{"NotebookDirectory", "[", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Clear", "[", 
+    RowBox[{"a", ",", "b"}], "]"}], ";"}], "\n", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{"FileExistsQ", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}], ",", 
+    RowBox[{"DeleteFile", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}], ",", 
+    RowBox[{"CreateFile", "[", "\"\<aL_D2_unrotated.txt\>\"", "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"If", "[", 
+    RowBox[{
+     RowBox[{"FileExistsQ", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}], ",", 
+     RowBox[{"DeleteFile", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}], ",", 
+     RowBox[{"CreateFile", "[", "\"\<bL_D2_unrotated.txt\>\"", "]"}]}], "]"}],
+    ";"}], "\[IndentingNewLine]", "\n", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"IS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"XS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"ZS", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{"-", "1"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"YS", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", 
+        RowBox[{"-", "I"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"I", ",", "0"}], "}"}]}], "}"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"zero", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", "1", "}"}], ",", 
+     RowBox[{"{", "0", "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"one", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", "0", "}"}], ",", 
+      RowBox[{"{", "1", "}"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Define", " ", "Stabilizers", " ", "and", " ", "Logical", " ", 
+    RowBox[{"state", " ", "--"}], " ", "note", " ", "that", " ", "qubit", " ",
+     "0", " ", "is", " ", "on", " ", "the", " ", "right"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ident", "=", 
+   RowBox[{"KroneckerProduct", "[", 
+    RowBox[{"IS", ",", "IS", ",", "IS", ",", "IS", ",", "IS"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "1", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "[", 
+    RowBox[{"IS", ",", "IS", ",", "XS", ",", "XS", ",", "XS"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "2", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "[", 
+    RowBox[{"XS", ",", "XS", ",", "XS", ",", "IS", ",", "IS"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stab", "[", "3", "]"}], "=", 
+   RowBox[{"KroneckerProduct", "[", 
+    RowBox[{"IS", ",", "ZS", ",", "ZS", ",", "IS", ",", "ZS"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"stab", "[", "4", "]"}], "=", 
+    RowBox[{"KroneckerProduct", "[", 
+     RowBox[{"ZS", ",", "IS", ",", "ZS", ",", "ZS", ",", "IS"}], "]"}]}], 
+   ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"zerolog", "=", 
+    RowBox[{"KroneckerProduct", "[", 
+     RowBox[{"IS", ",", "IS", ",", "IS", ",", "ZS", ",", "ZS"}], "]"}]}], 
+   ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"ns", "=", "4"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"arb", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", "a", "}"}], ",", 
+     RowBox[{"{", "b", "}"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"initialstate", "=", 
+    RowBox[{"KroneckerProduct", "[", 
+     RowBox[{"arb", ",", "arb", ",", "arb", ",", "arb", ",", "arb"}], "]"}]}],
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Loop", " ", "over", " ", "Trajectories"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"For", "[", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ",", 
+    RowBox[{"i", "<=", 
+     RowBox[{
+      RowBox[{"-", "1"}], "+", 
+      RowBox[{"2", "^", "ns"}]}]}], ",", 
+    RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"Trajectory", "=", 
+      RowBox[{"IntegerDigits", "[", 
+       RowBox[{"i", ",", "2", ",", "ns"}], "]"}]}], ";", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"Gives", " ", "i", " ", "as", " ", "binary", " ", "digits"}], ",", 
+       RowBox[{
+       "padded", " ", "on", " ", "the", " ", "left", " ", "with", " ", 
+        "zeros", " ", "to", " ", "make", " ", "it", " ", "have", " ", "ns", " ",
+         "digits"}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Calculate", " ", "final", " ", "state", " ", "for", " ", "Transversal",
+        " ", "Injection"}], "*)"}], 
+     RowBox[{"finalstate", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "4"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "4", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "3"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "3", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "2"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "2", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "1"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "1", "]"}]}]}], ")"}], ".", "initialstate"}], 
+       "/", "8"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+       "Define", " ", "Logical", " ", "by", " ", "defining", " ", "a", " ", 
+        "random", " ", "state", " ", "and", " ", "then", " ", "measuring", " ",
+         "ALL", " ", "stabilizers", " ", "and", " ", "logical", " ", 
+        "operators"}], ",", 
+       RowBox[{
+       "makes", " ", "sure", " ", "gauge", " ", "matches", " ", "the", " ", 
+        "transversal", " ", "injected", " ", "state"}]}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"initialrando", "=", 
+      RowBox[{"KroneckerProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.2"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.4"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.33"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.766"}], "]"}], ".", "zero"}], ",", 
+        RowBox[{
+         RowBox[{"MatrixExp", "[", 
+          RowBox[{"I", "*", "XS", "*", "0.111"}], "]"}], ".", "zero"}]}], 
+       "]"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Calculate", " ", "relavant", " ", "logical", " ", "Zero", " ", 
+       "state"}], "*)"}], 
+     RowBox[{"finalzerotemp", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"ident", "+", "zerolog"}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "4"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "4", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "3"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "3", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "2"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "2", "]"}]}]}], ")"}], ".", 
+        RowBox[{"(", 
+         RowBox[{"ident", "+", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"Extract", "[", 
+             RowBox[{"Trajectory", ",", "1"}], "]"}]}], "*", 
+           RowBox[{"stab", "[", "1", "]"}]}]}], ")"}], ".", "initialrando"}], 
+       "/", "16"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "There", " ", "is", " ", "a", " ", "global", " ", "phase", " ", "to", " ",
+        "be", " ", "modded", " ", "out", " ", "of", " ", "the", " ", 
+       "state"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"{", "Temp", "}"}], "=", 
+      RowBox[{"Chop", "[", 
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalzerotemp", "]"}], "]"}], "]"}]}], ";",
+      "\[IndentingNewLine]", 
+     RowBox[{"divideby", "=", 
+      RowBox[{"FirstCase", "[", 
+       RowBox[{"Temp", ",", "_Complex"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"finalzero", "=", 
+      RowBox[{"Chop", "[", 
+       RowBox[{"finalzerotemp", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"Conjugate", "[", "divideby", "]"}]}], ")"}]}], "]"}]}], ";",
+      "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Define", " ", "logical", " ", "one", " ", "by", " ", "performing", " ",
+        "logical", " ", "bit", " ", "flip", " ", "on", " ", "a", " ", 
+       "zero"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"finalone", "=", 
+      RowBox[{
+       RowBox[{"KroneckerProduct", "[", 
+        RowBox[{"XS", ",", "IS", ",", "IS", ",", "XS", ",", "IS"}], "]"}], ".",
+        "finalzero"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Find", " ", "overlaps", " ", "between", " ", "states", " ", "and", " ",
+        "logical", " ", "zeros", " ", "and", " ", "one"}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"alphalogical", "=", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalzero", "]"}], "]"}], ".", 
+       "finalstate"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"betalogical", "=", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", 
+        RowBox[{"Transpose", "[", "finalone", "]"}], "]"}], ".", 
+       "finalstate"}]}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Put", " ", "in", " ", "nicer", " ", "form", " ", "to", " ", "print"}], 
+      "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"aLunrounded", "=", 
+      RowBox[{"Part", "[", 
+       RowBox[{
+        RowBox[{"Expand", "[", 
+         RowBox[{"FullSimplify", "[", "alphalogical", "]"}], "]"}], ",", 
+        "1"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"bLunrounded", "=", 
+      RowBox[{"Part", "[", 
+       RowBox[{
+        RowBox[{"Expand", "[", 
+         RowBox[{"FullSimplify", "[", "betalogical", "]"}], "]"}], ",", "1"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"aL", "=", 
+      RowBox[{"ReplaceAll", "[", 
+       RowBox[{"aLunrounded", ",", 
+        RowBox[{"n_Real", "->", 
+         RowBox[{"Round", "[", 
+          RowBox[{"n", ",", ".000000000001"}], "]"}]}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"bL", "=", 
+      RowBox[{"ReplaceAll", "[", 
+       RowBox[{"bLunrounded", ",", 
+        RowBox[{"n_Real", "->", 
+         RowBox[{"Round", "[", 
+          RowBox[{"n", ",", ".000000000001"}], "]"}]}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{"Append", " ", "to", " ", "text", " ", "file"}], "*)"}], 
+     "\[IndentingNewLine]", 
+     RowBox[{"stream", "=", 
+      RowBox[{"OpenAppend", "[", 
+       RowBox[{"\"\<aL_D2_unrotated.txt\>\"", ",", 
+        RowBox[{"PageWidth", "->", "Infinity"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PutAppend", "[", 
+      RowBox[{"aL", ",", "stream"}], "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"Close", "[", "stream", "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"stream", "=", 
+      RowBox[{"OpenAppend", "[", 
+       RowBox[{"\"\<bL_D2_unrotated.txt\>\"", ",", 
+        RowBox[{"PageWidth", "->", "Infinity"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PutAppend", "[", 
+      RowBox[{"bL", ",", "stream"}], "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"Close", "[", "stream", "]"}], ";", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{"output", "=", 
+      RowBox[{"TableForm", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"IntegerString", "[", 
+            RowBox[{"i", ",", "2", ",", "ns"}], "]"}], "}"}], 
+          RowBox[{"(*", 
+           RowBox[{"the", " ", "trajectory"}], "*)"}], ",", 
+          RowBox[{"{", "aL", "}"}], ",", 
+          RowBox[{"{", "bL", "}"}]}], "}"}], ",", 
+        RowBox[{"TableAlignments", "->", "Left"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Print", "[", "output", "]"}], ";"}]}], "]"}], 
+  ";"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.921725729300968*^9, 3.921725729300968*^9}, 
+   3.922414205128739*^9, 3.9224147700455728`*^9, {3.922417325580681*^9, 
+   3.922417419150818*^9}, {3.9224175263561583`*^9, 3.9224175269096956`*^9}, {
+   3.922417556980094*^9, 3.9224175614589753`*^9}, {3.968901738211012*^9, 
+   3.968901863912201*^9}, {3.9689019058248663`*^9, 3.968901935050026*^9}},
+ CellLabel->"In[63]:=",ExpressionUUID->"0cb52b57-3408-46ea-95c9-6678db65f7ce"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0000\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "5"]}], "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0000"}, {{
+     1. $CellContext`a^5 + 2. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 2. $CellContext`a^3 $CellContext`b^2 + 
+      2. $CellContext`a^2 $CellContext`b^3}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941428714*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"18a30667-1f6c-44a4-a3ee-58824ba8c211"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0001\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0001"}, {{
+     1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.9689019414305964`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"eea47b83-fe20-4ef6-b12f-523e69bb40d7"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0010\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0010"}, {{
+     1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941445352*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"fbfccfaa-4a1d-4f5e-be19-59df398e2a0a"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0011\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["b", "5"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0011"}, {{
+     1. $CellContext`a^4 $CellContext`b + 
+      2. $CellContext`a^3 $CellContext`b^2 + 1. $CellContext`b^5}}, {{
+     0. + 2. $CellContext`a^3 $CellContext`b^2 + 
+      2. $CellContext`a^2 $CellContext`b^3}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941447075*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"c0a8e2fd-2951-4276-b554-cd48f83dc397"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0100\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "5"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0100"}, {{1. $CellContext`a^5 - 1. $CellContext`a $CellContext`b^4}}, {{
+    0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.96890194144781*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"2b11f42e-5a32-413f-9023-0db0692654a5"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0101\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "1.`"}], " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0101"}, {{-$CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. - 1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941448524*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"29fca06a-b87c-444e-8717-66467e521a22"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0110\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0110"}, {{
+     1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 - 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. - 1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941449567*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"ee34cc50-1282-4400-925b-e41ae1ef70cc"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"0111\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["b", "5"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "0111"}, {{1. $CellContext`a^4 $CellContext`b - 1. $CellContext`b^5}}, {{
+    0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941450652*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"23dfd9c4-b71d-4c90-984f-f74ec3201cda"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1000\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "5"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1000"}, {{1. $CellContext`a^5 - 1. $CellContext`a $CellContext`b^4}}, {{
+    0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941472493*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"81aa0364-b04f-4106-b535-9441cb462153"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1001\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "1.`"}], " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1001"}, {{-$CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. - 1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.9689019414736567`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"8e3b827f-b87b-44ae-8394-28564d1673f9"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1010\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1010"}, {{
+     1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 - 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. - 1. $CellContext`a^4 $CellContext`b + 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941474527*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"5dae2f4b-8ecc-42eb-bb14-d709f18f3279"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1011\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "1.`"}], " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["b", "5"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {"0.`"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1011"}, {{-$CellContext`a^4 $CellContext`b + 1. $CellContext`b^5}}, {{
+    0.}}}, TableAlignments -> Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941475243*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"348962e2-2e37-4edd-a9ee-0fb897e9c008"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1100\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "5"]}], "-", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "+", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "-", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1100"}, {{
+     1. $CellContext`a^5 - 2. $CellContext`a^2 $CellContext`b^3 + 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 2. $CellContext`a^3 $CellContext`b^2 - 
+      2. $CellContext`a^2 $CellContext`b^3}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.9689019414758873`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"73a8c297-c907-4778-834f-edf85c01ca3f"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1101\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1101"}, {{
+     1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941476636*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"0b3104b8-83f7-4e6d-a186-009ec5bdf119"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1110\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "+", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}], "-", 
+         RowBox[{"1.`", " ", "a", " ", 
+          SuperscriptBox["b", "4"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1110"}, {{
+     1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}, {{
+     0. + 1. $CellContext`a^4 $CellContext`b - 
+      1. $CellContext`a^3 $CellContext`b^2 + 
+      1. $CellContext`a^2 $CellContext`b^3 - 
+      1. $CellContext`a $CellContext`b^4}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.9689019414774323`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"7f4f5e04-ae67-4da6-b11b-aeaf543a5b02"],
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {"\<\"1111\"\>"},
+    {GridBox[{
+       {
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "1.`"}], " ", 
+          SuperscriptBox["a", "4"], " ", "b"}], "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "-", 
+         RowBox[{"1.`", " ", 
+          SuperscriptBox["b", "5"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]},
+    {GridBox[{
+       {
+        RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "3"], " ", 
+          SuperscriptBox["b", "2"]}], "-", 
+         RowBox[{"2.`", " ", 
+          SuperscriptBox["a", "2"], " ", 
+          SuperscriptBox["b", "3"]}]}]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.1]}, 
+          Offset[0.2]}}]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  TableForm[{{
+    "1111"}, {{-$CellContext`a^4 $CellContext`b + 
+      2. $CellContext`a^3 $CellContext`b^2 - 1. $CellContext`b^5}}, {{
+     0. + 2. $CellContext`a^3 $CellContext`b^2 - 
+      2. $CellContext`a^2 $CellContext`b^3}}}, TableAlignments -> 
+   Left]]], "Print",
+ CellChangeTimes->{
+  3.9217257321367674`*^9, 3.922417408685175*^9, 3.9224175663772664`*^9, {
+   3.968901829189596*^9, 3.968901851947722*^9}, {3.9689019166402073`*^9, 
+   3.968901941478178*^9}},
+ CellLabel->
+  "During evaluation of \
+In[63]:=",ExpressionUUID->"aaca1731-1aed-42cf-b515-dd6a89b147a1"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1428, 736},
+WindowMargins->{{Automatic, 179}, {Automatic, 70}},
+TaggingRules-><|"TryRealOnly" -> False|>,
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"747c0aa5-5047-422e-ace3-4eaa59cf88e6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[422, 15, 14895, 390, 1642, "Input",ExpressionUUID->"0cb52b57-3408-46ea-95c9-6678db65f7ce"],
+Cell[CellGroupData[{
+Cell[15342, 409, 2206, 62, 54, "Print",ExpressionUUID->"18a30667-1f6c-44a4-a3ee-58824ba8c211"],
+Cell[17551, 473, 2658, 73, 54, "Print",ExpressionUUID->"eea47b83-fe20-4ef6-b12f-523e69bb40d7"],
+Cell[20212, 548, 2656, 73, 54, "Print",ExpressionUUID->"fbfccfaa-4a1d-4f5e-be19-59df398e2a0a"],
+Cell[22871, 623, 2206, 62, 54, "Print",ExpressionUUID->"c0a8e2fd-2951-4276-b554-cd48f83dc397"],
+Cell[25080, 687, 1676, 48, 52, "Print",ExpressionUUID->"2b11f42e-5a32-413f-9023-0db0692654a5"],
+Cell[26759, 737, 2674, 73, 54, "Print",ExpressionUUID->"29fca06a-b87c-444e-8717-66467e521a22"],
+Cell[29436, 812, 2656, 73, 54, "Print",ExpressionUUID->"ee34cc50-1282-4400-925b-e41ae1ef70cc"],
+Cell[32095, 887, 1677, 48, 52, "Print",ExpressionUUID->"23dfd9c4-b71d-4c90-984f-f74ec3201cda"],
+Cell[33775, 937, 1677, 48, 52, "Print",ExpressionUUID->"81aa0364-b04f-4106-b535-9441cb462153"],
+Cell[35455, 987, 2676, 73, 54, "Print",ExpressionUUID->"8e3b827f-b87b-44ae-8394-28564d1673f9"],
+Cell[38134, 1062, 2656, 73, 54, "Print",ExpressionUUID->"5dae2f4b-8ecc-42eb-bb14-d709f18f3279"],
+Cell[40793, 1137, 1701, 49, 52, "Print",ExpressionUUID->"348962e2-2e37-4edd-a9ee-0fb897e9c008"],
+Cell[42497, 1188, 2208, 62, 54, "Print",ExpressionUUID->"73a8c297-c907-4778-834f-edf85c01ca3f"],
+Cell[44708, 1252, 2656, 73, 54, "Print",ExpressionUUID->"0b3104b8-83f7-4e6d-a186-009ec5bdf119"],
+Cell[47367, 1327, 2658, 73, 54, "Print",ExpressionUUID->"7f4f5e04-ae67-4da6-b11b-aeaf543a5b02"],
+Cell[50028, 1402, 2224, 62, 54, "Print",ExpressionUUID->"aaca1731-1aed-42cf-b515-dd6a89b147a1"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
