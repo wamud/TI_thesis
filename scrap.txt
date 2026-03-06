@@ -1,0 +1,92 @@
+
+
+Processing d3rotated_17q_p0.0030_theta0.250π_phi0.000π_sweeps3, post-selected 242948 of 6400000.npz
+d = 3
+
+V =
+σ =
+
+Processing d3rotated_17q_p0.0040_theta0.250π_phi0.000π_sweeps3, post-selected 87207 of 6400000.npz
+d = 3
+
+V =
+σ =
+
+
+
+Processing d3rotated_17q_p0.0010_theta0.250π_phi0.000π_sweeps3, post-selected 7301989 of 22400000.npz
+d = 3
+
+V =
+σ =
+
+Processing d3rotated_17q_p0.0005_theta0.250π_phi0.000π_sweeps3, post-selected 9102489 of 16000000.npz
+d = 3
+
+V =
+σ =
+Processing d3rotated_17q_p0.0020_theta0.250π_phi0.000π_sweeps3, post-selected 699701 of 6400000.npz
+d = 3
+
+V =
+σ =
+Processing d3rotated_17q_p0.0000_theta0.250π_phi0.000π_sweeps3, post-selected 8657457 of 8657457.npz
+d = 3
+
+V =
+σ =
+Processing d3rotated_17q_p0.0050_theta0.250π_phi0.000π_sweeps3, post-selected 33121 of 6400000.npz
+d = 3
+
+V =
+σ =
+
+d2:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+d = 2
+
+    p = [0.001,
+    0,
+    0.005,
+    0.006,
+    0.002,
+    0.003,
+    0.004]
+
+
+    vis =  [0.9776467933804239,
+    1.0000000000000335,
+    0.8798036134589242,
+    0.8505207372473673,
+    0.9553063960240585,
+    0.9315643954364594,
+    0.9069585730466206]
+
+
+    sig = [0.0004904623725476403,
+    4.277783729056505e-09,
+    0.0015031621123271718,
+    0.0017920708894968414,
+    0.0007459597040291881,
+    0.0009864529278552723,
+    0.0012408583224906692]
+
+
+
+ d = 3:
+
